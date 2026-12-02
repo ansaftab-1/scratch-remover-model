@@ -5,6 +5,7 @@ scikit-image
 easydict
 PyYAML
 dominate
+dill
 einops
 huggingface_hub
 tensorboardX

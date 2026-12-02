@@ -3,12 +3,13 @@
 This folder is ready to run both locally on Windows and on a Hostinger Ubuntu/Debian VPS.
 
 ## Files Included
-- `app.py` — FastAPI server (`GET /`, `POST /restore`), auto-detects CUDA GPU or falls back to CPU (`--GPU -1`).
+- `app.py` — FastAPI server (`GET /`, `POST /restore`) backed by the persistent in-memory inference engine.
+- `engine.py` — Preloaded CPU/GPU inference engine (zero subprocess overhead, Conv+BN fusion, stripped `spectral_norm`, `channels_last` oneDNN kernels, 5x RAM-optimized Non-Local Attention, single-pass `dlib` alignment, and lossless C++ PNG encoding).
 - `download_assets.py` — Downloads Hugging Face checkpoints (`databuzzword/bringing-old-photos-back-to-life`) and `shape_predictor_68_face_landmarks.dat`.
-- `patch_repo.py` — Applies `TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD=1` and `sync_batchnorm` compatibility patches.
+- `patch_repo.py` — Applies PyTorch, `sync_batchnorm`, Non-Local Attention memory, and NumPy 2 blending compatibility patches.
 - `requirements.txt` — Python dependencies.
 - `setup_vps.sh` — Automated Ubuntu/Debian VPS installer.
-- `bopbtl.service` — `systemd` service to keep Uvicorn running in the background.
+- `bopbtl.service` — `systemd` service tuned for 4-vCPU Hostinger KVM 4 VPS (`OMP_NUM_THREADS=4`, `MKL_NUM_THREADS=4`, `BOPBTL_THREADS=4`, `--workers 1`).
 - `nginx.conf` — Nginx reverse proxy (port 80 -> `127.0.0.1:8000`, 50 MB upload limit, 300s timeout).
 
 ---
